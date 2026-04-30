@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediPredict | Smart Disease Diagnosis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background Elements -->
+        <div class="bg-shape shape-1"></div>
+        <div class="bg-shape shape-2"></div>
+        
+        <header>
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>MediPredict</h1>
+            </div>
+            <p class="subtitle">AI-Powered Symptom Analysis</p>
+        </header>
+
+        <main>
+            <div class="glass-panel main-panel">
+                <div class="panel-header">
+                    <h2>What are you feeling?</h2>
+                    <p>Select your symptoms below to get a prediction.</p>
+                </div>
+                
+                <div class="search-container">
+                    <input type="text" id="symptom-search" placeholder="Search symptoms..." autocomplete="off">
+                    <div class="search-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="selected-symptoms" id="selected-symptoms-container">
+                    <!-- Selected symptoms will appear here -->
+                </div>
+
+                <div class="symptoms-grid" id="symptoms-grid">
+                    <!-- Symptom buttons will be loaded here -->
+                    <div class="loading-spinner"></div>
+                </div>
+
+                <button id="predict-btn" class="primary-btn" disabled>
+                    <span class="btn-text">Analyze Symptoms</span>
+                    <div class="btn-loader"></div>
+                </button>
+            </div>
+
+            <div class="glass-panel result-panel hidden" id="result-panel">
+                <div class="result-header">
+                    <h2>Diagnosis Result</h2>
+                    <button id="reset-btn" class="icon-btn" title="Reset">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="primary-prediction">
+                    <h3 id="predicted-disease">Loading...</h3>
+                    <p class="prediction-label">Most Likely Match</p>
+                </div>
+
+                <div class="secondary-predictions" id="secondary-predictions">
+                    <!-- Additional probabilities here -->
+                </div>
+                
+                <div class="disclaimer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <p>This is an AI prediction and should not replace professional medical advice.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
